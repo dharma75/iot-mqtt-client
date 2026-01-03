@@ -21,12 +21,19 @@ def build_payload(did, send_all=False):
     date_str = now.strftime("%Y-%m-%d %H:%M:%S")
 
     if send_all:
-        data = []
+        print("Sending all sensors")
+        sensor = [0,0,0,0,0,0]
+        sensor[random.randint(0,5)] = 1
+        data = []        
         for i in range(1, 7):
-            data.append({f"s{i}": str(random.randint(0, 1)), "st": timestamp})
+            #data.append({f"s{i}": str(random.randint(0, 1)), "st": timestamp})
+            data.append({f"s{i}": str(sensor[i-1]), "st": timestamp})
     else:
+        print("Sending one sensor")
+        data =[]
         i = random.randint(1, 6)
-        data = [{f"s{i}": str(random.randint(0, 1)), "st": timestamp}]
+        #data = [{f"s{i}": str(random.randint(0, 1)), "st": timestamp}]
+        data.append({f"s{i}": str(1), "st": timestamp})
 
     payload = {"did": did, "date": date_str, "data": data}
     return json.dumps(payload)

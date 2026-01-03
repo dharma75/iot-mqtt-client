@@ -7,7 +7,6 @@ def on_connect(client, userdata, flags, rc):
     print("Connected with result code", rc)
     client.subscribe(userdata["topic"])
 
-
 def on_message(client, userdata, msg):
     payload = msg.payload.decode(errors="replace")
     try:
